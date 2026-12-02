@@ -38,7 +38,11 @@ WordPress searches the stored post content, so a protected post can appear in se
 
 ## Comments
 
-By default, **Who can comment on protected posts** in **Settings > Paywall** is set to **Nobody**, which closes comments on protected posts for everyone and hides the comment count. **Everyone** leaves comments open. In Premium, **Customers with access** opens comments for customers with access only. See the Settings reference.
+By default, **Who can comment on protected posts** in **Settings > Paywall** is set to **Nobody**, which closes comments on protected posts for everyone and hides the comments and their count. **Everyone** leaves comments open. In Premium, **Customers with access** opens comments for customers with access only. See the Settings reference.
+
+The choice applies wherever comments are read or added, not only on the post's page: comment lists and latest comments blocks on other pages, the comment feeds and the REST API leave those comments out, and a comment or trackback sent to a closed post is refused. With **Customers with access**, a customer reads a protected post's comments on the post itself; lists of comments across the site leave them out for every visitor.
+
+In wp-admin every comment is listed as usual, and anyone who can edit posts can always read them. Only visitors' comments are hidden (comments, trackbacks, pingbacks and product reviews): records that other plugins store as comments on a post are left alone.
 
 ## Page builders
 

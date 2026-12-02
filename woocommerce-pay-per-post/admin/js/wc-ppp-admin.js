@@ -3,17 +3,17 @@
 
     $(function () {
 
-        $(".post-types-button").click(function (e) {
+        $(".post-types-button").on('click', function (e) {
             e.preventDefault();
             $(".current-post-types").toggle("fast");
         });
 
-        $('.wc_pay_per_post_display_on_my_account').click(function(e){
+        $('.wc_pay_per_post_display_on_my_account').on('click', function (e){
            $('.my-account-shortcode-container').toggle("fast");
         });
 
 
-        $(".wc_pay_per_post_delete_settings").change(function () {
+        $(".wc_pay_per_post_delete_settings").on('change', function () {
 
             if ($(this).prop('checked')) {
                 alert('Are you sure you want to do this?  If you deactivate this will delete all settings and records created by this plugin.  You have been warned');
@@ -21,7 +21,7 @@
 
         });
 
-        $(".wc_pay_per_post_display_on_my_account").change(function () {
+        $(".wc_pay_per_post_display_on_my_account").on('change', function () {
 
             if ($(this).prop('checked')) {
                 alert('After saving these options, you may have to save your permalinks again if the link on the My Account pages goes to a 404 page.  You can easily do this by going to Settings->Permalinks and just pressing the save button.  ');
@@ -51,7 +51,7 @@
 
 
         // Help Page
-        $('#wc-ppp-help-nav-tabs a').click(function (event) {
+        $('#wc-ppp-help-nav-tabs a').on('click', function (event) {
             event.preventDefault();
 
             $('#wc-ppp-help-nav-tabs a').removeClass('nav-tab-active');
@@ -80,11 +80,11 @@
         }
 
         function amount($fields, selector) {
-            return $.trim($fields.find(selector).first().val() || '0');
+            return String($fields.find(selector).first().val() || '0').trim();
         }
 
         function unit($fields) {
-            return $.trim($fields.find('[data-wcppp-unit] option:selected').first().text());
+            return $fields.find('[data-wcppp-unit] option:selected').first().text().trim();
         }
 
         function format(template, values) {

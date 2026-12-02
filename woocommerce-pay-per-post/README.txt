@@ -1,114 +1,140 @@
 === Pay For Post with WooCommerce ===
 Contributors: mattpramschufer, freemius
-Tags: woocommerce, payforpost, pay for post, sell content,
+Tags: woocommerce, paywall, pay for post, sell content, restrict content
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=mattpram%40gmail%2ecom
 Requires at least: 6.6
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 3.4.0
+Tested up to: 7.2
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Sell Pages/Posts through WooCommerce 6.9+ quickly and easily. Tested up to WooCommerce Version 11.3.x
+Sell access to posts, pages and custom post types through WooCommerce. Customers buy a product, and the content it protects unlocks for them.
 
 == Description ==
-Quickly and easily sell access to pages, posts and custom post types through WooCommerce with Pay For Post with WooCommerce.  I originally created this plugin because I looked everywhere, and I couldn't find a plugin already out there, free or premium, that would do the simple fact of selling access to a particular page or post through WooCommerce.  So I decided to write my own.
+
+Pay For Post with WooCommerce puts a paywall on any post, page or custom post type and sells access to it as a WooCommerce product.
+
+You choose the products that unlock a post. Visitors who have not bought one see your paywall message and the product, with its add-to-cart button, in place of the content. Customers who have bought one see the post. The sale is an ordinary WooCommerce order, so it works with the payment gateways, taxes, coupons and emails your store already uses.
+
+**This page is for the free version**, which sells permanent access to whole posts. Everything under "In the Premium version" below, and every screenshot labelled Premium, needs the paid version.
+
+= How it works =
+
+1. Create a product in WooCommerce.
+2. Open the post or page you want to sell.
+3. In the **Pay For Post** panel, choose the product and save.
+
+One product can unlock many posts, and a post can be unlocked by any one of several products.
+
+= In the free version =
+
+* Protect posts, pages and custom post types with one or more WooCommerce products
+* Sell a single post, or a whole set of posts with one product
+* One paywall message for the whole site, with a live preview, and any WooCommerce shortcode in it
+* A panel in the block editor sidebar, and a box in the classic editor
+* **Check a customer**: enter a customer's email and a page to see whether they have access, and why. It runs the real paywall as that customer, so the answer is the one they get.
+* Protected content stays behind the paywall in archives, search results, feeds and the REST API
+* Turn comments off on protected posts
+* Choose whether administrators see protected posts or the paywall
+* List a customer's content anywhere with the `[woocommerce-payperpost]` shortcode
+* Template functions for themes that do not use `the_content()`
+* Documentation inside the plugin, under **Pay For Post > Need Help > Docs**
+* Works with WooCommerce High-Performance Order Storage and with multisite
+
+= In the Premium version =
+
+* **Free at first**: a post is free for a set time after it is published, then the paywall appears
+* **Limited views**: each purchase allows a set number of views
+* **Time limited**: each purchase gives access for a set time
+* Show customers the views or time they have left
+* A different paywall message for each post
+* Protect part of a post with the `[wc-pay-for-post-inline]` shortcode
+* A **Purchased Content** tab in WooCommerce My Account
+* Links to the unlocked content on the order confirmation, in order emails and in My Account
+* A **Protected Content** screen: every protected post, what unlocks it, and who bought it
+* WooCommerce Subscriptions, including the subscription plans added in 9.0
+* WooCommerce Memberships and Paid Memberships Pro
+* Elementor: protect individual elements of a page
+* Polylang
+* A list on each product page of what the product unlocks
+* Lock icons beside protected titles, roles that skip the paywall, and comments for customers only
+* Priority support, and a 7-day trial
+
+Compare the two versions at [pramadillo.com/plugins/woocommerce-pay-per-post](https://pramadillo.com/plugins/woocommerce-pay-per-post/).
 
 = Requirements =
-* WordPress 6.6+
-* WooCommerce version 6.9+ to be installed and active
-* **Guest checkout to be turned OFF**
-* PHP 7.4+ is required
 
-= How It Works =
-Getting everything setup will take you less than 5 minutes with three simple steps.
-
-- **Step 1** Create a product in WooCommerce
-- **Step 2** Create a page or post in WordPress
-- **Step 3** Associate your product with your page using the Pay For Post with WooCommerce meta box.
-
-**It's that simple.**
-
->With the Premium version, you have several other options for protecting content like, time based, number of page views, etc.
-
-= How-to Videos =
-**How-to Install and Configure**
-[youtube https://www.youtube.com/watch?v=ZepEicA3yeA]
-**How-to Protect a Page/Post**
-[youtube https://www.youtube.com/watch?v=UEjs8JCknFU]
-
-== Demo ==
-You can view a front-end demo by going to [https://demo.pramadillo.com](https://demo.pramadillo.com) if you would like to schedule an admin demo please visit [https://pramadillo.com/support](https://pramadillo.com/support) and select Plugin Admin Demo.
-
-
-== Features ==
-* Restrict content from pages, posts and custom post types based on if they have purchased a specific WooCommerce product
-* Ability to protect a single post or multiple posts with a single product
-* Ability to protect posts with multiple products
-* Simple to use
-* Uses native WooCommerce functionality to ensure future compatibility
-* Global restricted content message which is used for **all** protected content
-* Utilize any standard WooCommerce shortcodes
-* **PREMIUM ONLY** Ability to override Restricted Content Message on a per page basis
-* **PREMIUM ONLY** Delay Restriction - This allows you to delay the paywall from appearing for a set amount of time.
-* **PREMIUM ONLY** Page View Restriction - This allows you to limit the number of page views the user who purchased this product has before the paywall reappears. Options to specify over a set amount of time or forever.
-* **PREMIUM ONLY** Expiry Restriction - This allows you to specify an expiration on this post which would require the user to repurchase the product associated with this post.
-* **PREMIUM ONLY** Custom WooCommerce tab on the My Account page to list out all purchased content
-* **PREMIUM ONLY** Listing of purchased content on order receipt and order confirmation page
-* **PREMIUM ONLY** PolyLang Multiple Language support
-* **PREMIUM ONLY** Priority Support
-* **PREMIUM ONLY** Woo Memberships Support!
-* **PREMIUM ONLY** Woo Subscriptions Support! (Simple and Variable subscription product types, and products sold on WooCommerce Subscriptions 9.0+ subscription plans)
-* **PREMIUM ONLY** Easily access all protected content and which users purchased them
-* **PREMIUM ONLY** Automatically add a lock icon to all protected posts
-* **PREMIUM ONLY** Show a list of content that gets unlocked by purchased product on product page.
-* **PREMIUM ONLY** Full Elementor Support.  You can now protect every element differently on an Elementor page!
-
->The premium version of this plugin consists of more advanced features to really get the most out of selling your pages and posts! To purchase the premium version please visit [https://pramadillo.com/plugins/woocommerce-pay-per-post/](https://pramadillo.com/plugins/woocommerce-pay-per-post/)
+* WordPress 6.6 or later
+* WooCommerce 6.9 or later (tested up to 11.3)
+* PHP 7.4 or later
+* **Guest checkout turned off.** Access belongs to a customer account, so every buyer needs one.
 
 = Shortcodes =
 
 `[woocommerce-payperpost template='purchased']`
-This outputs an unordered list of the posts that have been purchased by the current user logged in.
+A list of the posts the logged-in customer has bought. The other templates are `has_access` (posts they can open now), `remaining` (posts they cannot open yet) and `all` (every protected post, marked locked or unlocked).
 
->There are several additional shortcodes available in the free and premium version.  Take a look at [https://pramadillo.com/plugins/woocommerce-pay-per-post/](https://pramadillo.com/plugins/woocommerce-pay-per-post/) for other available shortcodes.
+Every shortcode and attribute is in the Shortcodes reference, under **Pay For Post > Need Help > Docs**.
 
-= Template Functions =
-**IMPORTANT** Out of the box this plugin will work with any theme which uses the standard Wordpress function `the_content()`. For those themes that do not utilize `the_content()` you can use the following static functions in your templates.
+= Template functions =
+
+The plugin works with any theme that prints post content with WordPress's `the_content()`. For a theme or page builder that does not, use these in your templates.
 
 `Woocommerce_Pay_Per_Post_Helper::has_access()`
-This checks if the current user has access to the page.  It returns true/false
+Whether the current visitor may see the post. Returns true or false.
 
 `Woocommerce_Pay_Per_Post_Helper::get_no_access_content()`
-This returns the content specified in the PPP Options.
+The paywall for the current post.
 
->For a full example of this take a look at [https://pramadillo.com/plugins/woocommerce-pay-per-post/](https://pramadillo.com/plugins/woocommerce-pay-per-post/)
+The Template functions reference in the plugin's docs has the full list and an example.
+
+= Demo =
+
+There is a front-end demo at [demo.pramadillo.com](https://demo.pramadillo.com). To see the admin side, ask for a Plugin Admin Demo at [pramadillo.com/support](https://pramadillo.com/support).
 
 == Installation ==
-1. Activate the plugin through the `Plugins` menu in WordPress
-1. Browse to Admin->WooCommerce PayPerPost->Settings
-1. Go to Page or Post and you should see a meta box for Pay For Post with WooCommerce.
-1. You can find out more on how to install by visiting [https://pramadillo.com/documentation/installing-woocommerce-pay-per-post/](https://pramadillo.com/documentation/installing-woocommerce-pay-per-post/)
 
+1. In wp-admin, go to **Plugins > Add New Plugin** and search for "Pay For Post with WooCommerce". Click **Install Now**, then **Activate**. WooCommerce must already be active.
+2. Go to **WooCommerce > Settings > Accounts & Privacy** and turn guest checkout off, so that every buyer has an account.
+3. Go to **Pay For Post > Settings** and review the paywall message.
+4. Edit a post or page, choose a product in the **Pay For Post** panel, and save.
+
+The step-by-step guide, "Protect your first post in five minutes", is in the plugin under **Pay For Post > Need Help > Docs**.
 
 == Frequently Asked Questions ==
 
-= Do you offer installation and customization services? =
-Yes, if you need help with installation and/or would like additional customization work done for your website, you can fill out a request form at [https://pramadillo.com/support](https://pramadillo.com/support)
+= Do customers need an account? =
 
-= I wish this plugin had XZY feature =
+Yes. Access belongs to a WordPress user account, so turn guest checkout off under **WooCommerce > Settings > Accounts & Privacy**. A customer who checks out as a guest has no account to log in to, and cannot see what they paid for.
 
-While I try to do my best to incorporate new features all the time, I implemented a new Feature Request board located at [https://pramadillo.com/feature-requests](https://pramadillo.com/feature-requests)
+= Can I protect pages and custom post types? =
 
-= The output from the shortcode to display the products needed to purchase to view content looks weird =
-This is a default shortcode from WooCommerce.  Take a look at https://docs.woocommerce.com/document/woocommerce-shortcodes/#section-9
+Yes. Posts and pages are on by default. Add custom post types under **Pay For Post > Settings > Editor**.
 
-Another thing you can try is to set the number of columns on the shortcode to disply only 1 column to do that you can change your shortcode to be [products ids='{{product_id}}' cols='1']
+= Can one product unlock many posts? Can a post have several products? =
 
+Yes to both. Choose the same product on each post to sell them as a set. Choose several products on one post, and buying any one of them unlocks it.
 
-= Can this plugin work with custom post types? =
+= A customer paid but still sees the paywall. What do I check? =
 
-Yes, this plugin worked with all custom post types.  In the settings you can add and remove which post types you would like the metabox to show up on.
+Go to **Pay For Post > Need Help > Check a customer** and enter their email and the page. It runs the real paywall as that customer and tells you why they were let in or kept out. The usual reasons are an order that is still On hold or Pending payment, and an order placed as a guest.
+
+= Why do I see the paywall when I am the administrator? =
+
+Administrators see what customers see, so that you can check your own paywall. To read every protected post without buying it, turn on **Administrators see everything** under **Pay For Post > Settings > Access**.
+
+= How do customers get back to what they bought? =
+
+Put `[woocommerce-payperpost template='purchased']` on a page, for example "My content", and link to it from your menu. The Premium version adds a Purchased Content tab to WooCommerce My Account, and links to the content on the order confirmation and in order emails.
+
+= Can I see who bought a post? =
+
+In the free version, go to **WooCommerce > Orders** and search for the product's name to list the orders that contain it. The Premium version adds a Protected Content screen that lists each protected post with its buyers.
+
+= What is the difference between the free and Premium versions? =
+
+The free version sells permanent access to whole posts. Premium adds time limits, view limits and delayed paywalls, protection for part of a post, a paywall message for each post, the My Account tab and order links, the Protected Content screen, and the WooCommerce Subscriptions, WooCommerce Memberships, Paid Memberships Pro, Elementor and Polylang integrations.
 
 = Does this work with WooCommerce Subscriptions 9.0 subscription plans? =
 
@@ -116,33 +142,64 @@ Yes, in the premium version. WooCommerce Subscriptions 9.0 added subscription pl
 
 The classic "Simple subscription" and "Variable subscription" product types work as before.
 
-= How do you link to your post after an order has been placed? =
+= The products in the paywall look wrong. Can I change them? =
 
-Use the premium version. :) The premium version handles this for you.  However, if you are using the free version what I have done in the past is use the Order Notes for the product in WooCommerce. So what will happen is after they purchase, on the Payment Received page they will see the order notes, and they will get sent in the receipt also.
+The paywall lists products with WooCommerce's own `[products]` shortcode, so your theme styles them as it styles your shop. You can change the shortcode in your paywall message: for example, `[products ids='{{product_id}}' columns='1']` shows one product to a row. See [WooCommerce's shortcode documentation](https://woocommerce.com/document/woocommerce-shortcodes/products/).
 
-So for instance, I have a Vimeo video that I embed in a page, on the Vimeo Product in WooCommerce I add the Password and notes on how to view the video, they gets transmitted via email and on the thank you page for the user.
+= Are titles, featured images and media files protected? =
 
-**For PREMIUM users, there is a built-in option to include the post links in the order email, confirmation screen and on the users My Account page.**
+No. The paywall replaces the post's content. The title, the featured image and an excerpt you wrote yourself stay visible to everyone, and a file in the Media Library can be opened by anyone who has its link. To sell a file, use a WooCommerce downloadable product.
 
-= Do I need to have user accounts turned on? =
+= Does it work with page caching? =
 
-Yes, in order to keep track of who purchased what, it is a requirement that all customers have user accounts/
+Yes, as long as logged-in customers are never served cached pages. The plugin's docs have a guide, "Use Pay For Post with full-page caching".
 
-= Do you offer support? =
+= My theme shows the whole post to everyone. Why? =
 
-Yes, I do the absolute best I can to support the free version of the plugin.  If you upgrade to the premium version you will have priority support.
+The theme, or a page builder, is printing the content without WordPress's `the_content()`. Use the template functions described above, or see "Protect content in themes that do not use the_content" in the plugin's docs.
+
+= What happens to my data if I deactivate the plugin? =
+
+Nothing is deleted. Your settings and protected posts are removed only if you delete the plugin with **Delete all Pay For Post data when the plugin is deleted** turned on under **Pay For Post > Settings > Advanced**.
+
+= Does the plugin send data anywhere? =
+
+Only if you opt in. When you first activate the plugin it asks whether to share some information with Freemius, the service that handles licensing and updates for the Premium version. You can skip that, and the plugin works the same. If you opt in, Freemius receives your name and email address, your site's address, title and language, its WordPress and PHP versions, and the names and versions of its plugins and themes. See [Freemius's privacy policy](https://freemius.com/privacy/).
+
+= Where is the documentation? =
+
+In the plugin, under **Pay For Post > Need Help > Docs**, so it always matches the version you have installed.
+
+= Do you offer support, installation or customization? =
+
+Yes. I do the best I can to support the free version in the [support forum](https://wordpress.org/support/plugin/woocommerce-pay-per-post/), and the Premium version includes priority support. For help with installation, or for custom work on your site, use the form at [pramadillo.com/support](https://pramadillo.com/support).
+
+= I have an idea for a feature =
+
+Add it to the feature request board at [pramadillo.com/feature-requests](https://pramadillo.com/feature-requests).
 
 == Screenshots ==
 
-1. Settings Screen including premium features.
-2. Pay For Post with WooCommerce meta box, including premium features.
-3. Protected Page
-4. Protected Page after checkout
-5. Premium Feature - WooCommerce My Account Tab
-6. Premium Feature - WooCommerce Order Confirmation
-
+1. Free version: a protected post as a visitor sees it, with your message and the product that unlocks it.
+2. Free version: the Pay For Post panel in the block editor. Choose the products that unlock the post, and how it is protected.
+3. Free version: write the paywall message once under Settings, and preview it on any post.
+4. Free version: Check a customer. Enter an email and a page to see whether they have access, and why.
+5. Free version: the documentation is in the plugin, matched to the version you have installed.
+6. Premium version only: the Protected Content screen lists every protected post, what unlocks it, and who bought it.
+7. Premium version only: sell access for a set time or a set number of views, or make a post free at first.
+8. Premium version only: the Purchased Content tab in WooCommerce My Account.
+9. Premium version only: customers see how long they have left on a time-limited post.
+10. Premium version only: links to the purchased content on the customer's order and in order emails.
 
 == Changelog ==
+
+= 3.4.1 =
+* CHANGE - Who can comment on protected posts now applies everywhere comments appear, not only on the post's own page. With Nobody (the default) or Customers with access, a latest comments block or comment list elsewhere on the site no longer shows comments from protected posts, and a trackback to such a post is refused like a comment. With Customers with access, customers read and add comments on the post itself. To keep comments on protected posts visible to everyone, choose Everyone under Settings > Paywall.
+* CHANGE - Tested with WordPress 7.2 and PHP 8.6. Nothing needed changing for either.
+* CHANGE - Preparing for jQuery 4, which WordPress plans to move to in 7.3: Pay For Post's own admin scripts no longer use the features jQuery 4 removes.
+* BUG FIX - The changelog on WordPress.org and in the plugin's "View details" window shows each version as a heading with its list of changes again.
+* BUG FIX (PREMIUM) - Deleting a page view from a customer's profile asks for confirmation once. After the table had been sorted, searched or paged, one click on Delete asked again for each time it had been redrawn.
+* SECURITY - Security hardening.
 
 = 3.4.0 =
 * CHANGE - Redesigned admin screens: Settings, Protected Content (Premium) and Need Help. Getting Started, Documentation, What's New, Debug (now Check a customer) and Tools (now Status and tools) are in Need Help, and links to the old pages open the new place. Settings are unchanged and need no re-saving.
@@ -273,7 +330,7 @@ Yes, I do the absolute best I can to support the free version of the plugin.  If
 * UPDATE - Updated all third-party libraries
 
 = 3.2.25 =
-*UPDATE - Added in new filter for wc_pay_per_post_enable_pageview_fix which when protected pages view page view protection and setting amount to 1 causes issues on some installs.
+* UPDATE - Added in new filter for wc_pay_per_post_enable_pageview_fix which when protected pages view page view protection and setting amount to 1 causes issues on some installs.
 
 = 3.2.24 =
 * UPDATE - Added in a filter to disable the last_purchase_date on shortcodes which is an expensive operation. wc_pay_per_post_enable_last_purchase_date
@@ -908,6 +965,9 @@ Yes, I do the absolute best I can to support the free version of the plugin.  If
 * Initial Release
 
 == Upgrade Notice ==
+
+= 3.4.1 =
+Security hardening. Who can comment on protected posts now applies everywhere: with Nobody (the default) or Customers with access, comment lists elsewhere on the site no longer show protected posts' comments. Choose Everyone under Settings > Paywall to keep them visible.
 
 = 3.4.0 =
 Requires WordPress 6.6 and WooCommerce 6.9. Redesigned admin screens; settings are unchanged. In the post editor, choosing the default paywall message and saving deletes the post's own message. Security hardening.

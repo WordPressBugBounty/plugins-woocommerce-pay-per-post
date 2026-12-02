@@ -2,7 +2,7 @@
 
 Pay For Post with WooCommerce sells access to WordPress pages, posts and custom post types through WooCommerce. This page lists what your site needs before you install it.
 
-This page describes version 3.4.0.
+This page describes version 3.4.1.
 
 ## Minimum versions
 

@@ -64,6 +64,62 @@ class Woocommerce_Pay_Per_Post {
         $this->loader->add_action( 'init', $plugin_public, 'init' );
         $this->loader->add_action( 'template_redirect', $plugin_public, 'set_product_ids' );
         $this->loader->add_action( 'template_redirect', $plugin_public, 'should_disable_comments' );
+        // The comments setting on every other path that reads or adds a
+        // comment: the REST API, feeds, comment lists on other pages,
+        // wp-comments-post.php and trackbacks. After should_disable_comments()'
+        // filters (10), which act for the whole request, so a decision made
+        // for one post cannot open another's.
+        $plugin_comments = new Woocommerce_Pay_Per_Post_Comments();
+        $this->loader->add_filter(
+            'comments_open',
+            $plugin_comments,
+            'comments_open',
+            20,
+            2
+        );
+        $this->loader->add_filter(
+            'pings_open',
+            $plugin_comments,
+            'comments_open',
+            20,
+            2
+        );
+        $this->loader->add_filter(
+            'get_comments_number',
+            $plugin_comments,
+            'comments_number',
+            20,
+            2
+        );
+        $this->loader->add_action( 'pre_get_comments', $plugin_comments, 'scope_query' );
+        $this->loader->add_filter(
+            'comments_clauses',
+            $plugin_comments,
+            'filter_clauses',
+            20,
+            2
+        );
+        $this->loader->add_filter(
+            'the_comments',
+            $plugin_comments,
+            'filter_results',
+            20
+        );
+        $this->loader->add_filter(
+            'comment_feed_where',
+            $plugin_comments,
+            'filter_feed_where',
+            20,
+            2
+        );
+        $this->loader->add_action( 'wp', $plugin_comments, 'filter_feed' );
+        $this->loader->add_filter(
+            'rest_request_before_callbacks',
+            $plugin_comments,
+            'rest_single_comment',
+            10,
+            3
+        );
         $this->loader->add_filter(
             'the_content',
             $plugin_public,
@@ -87,6 +143,7 @@ class Woocommerce_Pay_Per_Post {
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-woocommerce-pay-per-post-docs.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'integrations/woocommerce/WooCommerce.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woocommerce-pay-per-post-public.php';
+        require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woocommerce-pay-per-post-comments.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woocommerce-pay-per-post-restrict-content.php';
         require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woocommerce-pay-per-post-shortcodes.php';
         $this->loader = new Woocommerce_Pay_Per_Post_Loader();
